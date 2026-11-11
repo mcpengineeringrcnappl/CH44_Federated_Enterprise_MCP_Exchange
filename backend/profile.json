@@ -1,0 +1,198 @@
+{
+  "chapter": 44,
+  "title": "Federated Enterprise MCP Exchange",
+  "concept": "Capstone II — Enterprise MCP Integration Platform: Gateway, Federation and Governance",
+  "domain": "Global Enterprise Integration",
+  "policy": "PRD only define target architecture, operating model, control requirements and acceptance criteria.",
+  "entities": [
+    "Domain",
+    "service",
+    "federation trust",
+    "policy",
+    "tenant",
+    "audit record"
+  ],
+  "capabilities": [
+    {
+      "name": "federation_registry",
+      "description": "Federation registry",
+      "server": "primary"
+    },
+    {
+      "name": "domain_onboarding",
+      "description": "domain onboarding",
+      "server": "reference"
+    },
+    {
+      "name": "policy_catalogue",
+      "description": "policy catalogue",
+      "server": "primary"
+    },
+    {
+      "name": "route_governance",
+      "description": "route governance",
+      "server": "reference"
+    },
+    {
+      "name": "audit",
+      "description": "audit",
+      "server": "primary"
+    }
+  ],
+  "servers": [
+    "primary",
+    "reference"
+  ],
+  "read_only": false,
+  "workflow": "federation-review",
+  "records": [
+    {
+      "id": "e9d1976a-bcfc-4e82-b0d9-9c1bb15fb0bc",
+      "workspace": "workspace-east",
+      "subject": "subject-alpha",
+      "encounter": "encounter-alpha",
+      "title": "Domain / synthetic alpha",
+      "kind": "Domain",
+      "data": {
+        "routes": [
+          {
+            "name": "public-service",
+            "approved": true,
+            "department": "research-domain"
+          },
+          {
+            "name": "restricted-admin",
+            "approved": false,
+            "department": "platform-domain"
+          }
+        ]
+      }
+    },
+    {
+      "id": "e95ce25d-c55d-4d37-9b6b-8931caa4bfd3",
+      "workspace": "workspace-east",
+      "subject": "subject-beta",
+      "encounter": "encounter-beta",
+      "title": "Domain / synthetic beta",
+      "kind": "Domain",
+      "data": {
+        "routes": [
+          {
+            "name": "public-service",
+            "approved": true,
+            "department": "research-domain"
+          },
+          {
+            "name": "restricted-admin",
+            "approved": false,
+            "department": "platform-domain"
+          }
+        ]
+      }
+    },
+    {
+      "id": "fcb9e8d9-78a6-4c20-a69a-268ed3436f59",
+      "workspace": "workspace-west",
+      "subject": "subject-alpha",
+      "encounter": "encounter-alpha",
+      "title": "Domain / synthetic alpha",
+      "kind": "Domain",
+      "data": {
+        "routes": [
+          {
+            "name": "public-service",
+            "approved": true,
+            "department": "research-domain"
+          },
+          {
+            "name": "restricted-admin",
+            "approved": false,
+            "department": "platform-domain"
+          }
+        ]
+      }
+    },
+    {
+      "id": "f2a92b2f-75c4-40fa-908e-1e5fdf22b12f",
+      "workspace": "workspace-west",
+      "subject": "subject-beta",
+      "encounter": "encounter-beta",
+      "title": "Domain / synthetic beta",
+      "kind": "Domain",
+      "data": {
+        "routes": [
+          {
+            "name": "public-service",
+            "approved": true,
+            "department": "research-domain"
+          },
+          {
+            "name": "restricted-admin",
+            "approved": false,
+            "department": "platform-domain"
+          }
+        ]
+      }
+    }
+  ],
+  "example_parameters": {
+    "route": "public-service"
+  },
+  "denied_parameters": {
+    "route": "restricted-admin"
+  },
+  "parameter_schema": {
+    "type": "object",
+    "properties": {
+      "route": {
+        "type": "string",
+        "default": "public-service",
+        "maxLength": 1000
+      }
+    },
+    "additionalProperties": false
+  },
+  "record_schema": {
+    "type": "object",
+    "properties": {
+      "routes": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "name": {
+              "type": "string"
+            },
+            "approved": {
+              "type": "boolean"
+            },
+            "department": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "name",
+            "approved",
+            "department"
+          ]
+        }
+      }
+    },
+    "required": [
+      "routes"
+    ]
+  },
+  "ui_port": 5217,
+  "api_port": 8044,
+  "accent": "#34746c",
+  "personas": [
+    "Enterprise architect",
+    "domain owner",
+    "security governance lead"
+  ],
+  "limitations": [
+    "Synthetic fixtures only; no external-system operation, professional decision or compliance certification.",
+    "Public local demo identities are not production authentication.",
+    "Specification/review companion only; the capstone PRD-only boundary is preserved."
+  ]
+}

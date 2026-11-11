@@ -1,0 +1,60 @@
+#1 [internal] load local bake definitions
+#1 reading from stdin 907B done
+#1 DONE 0.0s
+
+#2 [internal] load build definition from Dockerfile
+#2 transferring dockerfile: 600B 0.0s done
+#2 DONE 0.1s
+
+#3 [internal] load metadata for docker.io/library/mcp-ch12-companion-backend:local
+#3 DONE 0.1s
+
+#4 [internal] load .dockerignore
+#4 transferring context: 83B 0.0s done
+#4 DONE 0.0s
+
+#5 [internal] load build context
+#5 transferring context: 66.55kB 0.0s done
+#5 DONE 0.1s
+
+#6 [1/8] FROM docker.io/library/mcp-ch12-companion-backend:local@sha256:3c8719b95ea054f0293653d516a585ecec422d6292ee8b184def890f458afabc
+#6 resolve docker.io/library/mcp-ch12-companion-backend:local@sha256:3c8719b95ea054f0293653d516a585ecec422d6292ee8b184def890f458afabc
+#6 resolve docker.io/library/mcp-ch12-companion-backend:local@sha256:3c8719b95ea054f0293653d516a585ecec422d6292ee8b184def890f458afabc 0.1s done
+#6 DONE 0.1s
+
+#7 [2/8] WORKDIR /app
+#7 CACHED
+
+#8 [5/8] COPY companion ./companion
+#8 CACHED
+
+#9 [3/8] COPY requirements.lock ./
+#9 CACHED
+
+#10 [4/8] RUN pip install -r requirements.lock && (id -u companion >/dev/null 2>&1 || useradd --uid 10001 --create-home companion)
+#10 CACHED
+
+#11 [6/8] COPY tests ./tests
+#11 CACHED
+
+#12 [7/8] COPY . /project/backend
+#12 DONE 0.1s
+
+#13 [8/8] COPY profile.json /project/profile.json
+#13 DONE 0.1s
+
+#14 exporting to image
+#14 exporting layers
+#14 exporting layers 0.2s done
+#14 exporting manifest sha256:39cab5b83345bed69f0ea12c273cb0bdf165c70ef4a77c0a00341940f25f01d5 0.0s done
+#14 exporting config sha256:d9b56cfde67659ccada78d8fd196050f4d492cec341bc75be75d4ef7c5324f52 0.0s done
+#14 exporting attestation manifest sha256:06f1e2c68b9342b7af34d8f686803b384eb9bc4e08a93dc8531314af7b53a07b
+#14 exporting attestation manifest sha256:06f1e2c68b9342b7af34d8f686803b384eb9bc4e08a93dc8531314af7b53a07b 0.1s done
+#14 exporting manifest list sha256:6c940f4011114ce223dcb9ee1dd56aa8c93230bfe95b9947e72633c380544fcf 0.1s done
+#14 naming to docker.io/library/mcp-ch44-companion-backend:local
+#14 naming to docker.io/library/mcp-ch44-companion-backend:local done
+#14 unpacking to docker.io/library/mcp-ch44-companion-backend:local 0.1s done
+#14 DONE 0.9s
+
+#15 resolving provenance for metadata file
+#15 DONE 0.0s

@@ -1,0 +1,17 @@
+{
+  "chapter": 44,
+  "directory": "CH44_Federated_Enterprise_MCP_Exchange",
+  "title": "Federated Enterprise MCP Exchange",
+  "status": "verified-sandbox-companion",
+  "verification_scope": "reliability-v2",
+  "verification_base": "python:3.13-slim",
+  "backend_tests": 30,
+  "frontend_tests": 12,
+  "database_role": "application DML allowed; schema DDL denied",
+  "packaged_without_bind_mounts": "passed",
+  "browser_checks": 19,
+  "screenshots": 18,
+  "verified_at": "2026-11-10T17:45:26.501Z",
+  "duration_seconds": 95,
+  "limits": "Bounded synthetic companion; external integrations and production qualification are not claimed."
+}

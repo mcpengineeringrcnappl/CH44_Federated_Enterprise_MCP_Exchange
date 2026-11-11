@@ -1,0 +1,15 @@
+
+> mcp-ch44-federated-enterprise-mcp-exchange@1.0.0 test
+> vitest run
+
+
+ RUN  v5.1.0 /tmp/chapter-frontend-DLk3ti
+
+ ✓ src/WorkflowLifecycle.test.tsx (2 tests) 118ms
+ ✓ src/learning.test.tsx (10 tests) 282ms
+
+ Test Files  2 passed (2)
+      Tests  12 passed (12)
+   Start at  17:43:54
+   Duration  999ms (environment 39%, tests 25%, transform 17%, setup 11%, import 8%)
+
